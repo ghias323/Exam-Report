@@ -6,7 +6,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <style>
 :root{font-family:Inter,system-ui,Arial,sans-serif;color:#172033;background:#f4f6fa;line-height:1.45}
 *{box-sizing:border-box}body{margin:0}.top{background:#142746;color:white;padding:20px max(20px,calc((100% - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:16px}
@@ -25,12 +24,6 @@ button.small{padding:6px 10px;font-size:12px}
 .modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
 .modal-head h3{margin:0;font-size:18px}
 .edit-box{border:1px solid #dce3ed;border-radius:10px;padding:12px;margin:10px 0;background:#fafbfd}
-.pdf-preview-card{margin-top:18px;border:1px solid #cbd5e1;border-radius:14px;background:#fff;overflow:hidden;box-shadow:0 6px 24px #0f172a12}
-.pdf-preview-bar{background:#0f2342;color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
-.pdf-preview-bar strong{font-size:14px}
-.pdf-preview-actions{display:flex;flex-wrap:wrap;gap:8px}
-.pdf-preview-frame{width:100%;height:680px;border:0;display:block;background:#eef2f6}
-
 @media print{.top,.tabs,.actions,.no-print,#setup,#auth{display:none!important}body{background:white}main{max-width:none;margin:0;padding:0}.card{border:0;box-shadow:none;padding:0}table{font-size:10px}th,td{padding:5px}}
 @media(max-width:680px){.grid,.stats{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.card{padding:16px}}
 </style></head>
@@ -390,14 +383,14 @@ el.innerHTML=`<h3>Report filters</h3><div class="grid no-print">
 <div class="field"><label>Block</label><select id="filterBlock"><option value="">All blocks</option>${['A','B','C','D','W'].map(x=>`<option>${x}</option>`).join('')}</select></div>
 <div class="field"><label>Slot</label><select id="filterSlot"><option value="">All slots</option>${['1','2','3','4'].map(x=>`<option>${x}</option>`).join('')}</select></div>
 <div class="field"><label>Arrange records by</label><select id="sortReports"><option value="date_desc">Examination date (newest first)</option><option value="date_asc">Examination date (oldest first)</option><option value="department_asc">Department (A–Z)</option><option value="department_desc">Department (Z–A)</option><option value="semester_asc">Semester (A–Z)</option><option value="block_asc">Block (A–Z)</option><option value="slot_asc">Examination slot</option><option value="member_asc">Committee member (A–Z)</option></select></div>
-</div><div class="actions no-print"><button id="resetFilters" class="secondary">Reset filters</button><button id="csvBtn">Download All CSV</button><button class="secondary" id="xlsxBtn">Download All Excel (.xlsx)</button><button id="pdfViewBtn">PDF View (All)</button><button class="secondary" id="pdfViewFilteredBtn">PDF View (Filtered)</button><button id="pdfBtn">Download PDF (All)</button><button class="secondary" id="pdfFilteredBtn">Download PDF (Filtered)</button><button class="secondary" id="printBtn">Print Filtered View</button><button class="secondary" id="refreshAdmin">Refresh</button></div>
+</div><div class="actions no-print"><button id="resetFilters" class="secondary">Reset filters</button><button id="csvBtn">Download CSV (Excel-compatible)</button><button class="secondary" id="xlsxBtn">Download Excel (.xlsx)</button><button id="pdfBtn">Download Styled PDF Report</button><button class="secondary" id="printBtn">Print View</button><button class="secondary" id="refreshAdmin">Refresh</button></div>
 <div class="bulk-bar no-print"><span id="selectedCount" class="muted">0 selected</span><button type="button" class="danger small" id="deleteSelectedBtn" disabled>Delete selected</button><button type="button" class="danger small" id="deleteAllBtn">Delete all records</button><span id="adminActionMsg"></span></div>
 <div id="adminSummary" style="margin-top:18px"></div>
 <div class="card no-print" style="margin-top:18px;background:#f8fafc"><h3>Expected room coverage checker</h3><p class="muted">Choose one date, semester, block and slot above, then enter the room numbers expected for that examination session. Separate room numbers with commas or new lines. This checker compares them with submitted reports for the selected filters; it does not store the expected-room list.</p><div class="field"><label>Expected room numbers</label><textarea id="expectedRooms" placeholder="e.g. 101, 102, 103"></textarea></div><div class="actions"><button id="checkRooms">Check unmonitored rooms</button></div><div id="missingRooms"></div></div>
-<div id="adminTable" style="margin-top:18px"></div><div id="pdfPreviewPanel" class="pdf-preview-card hidden no-print"><div class="pdf-preview-bar"><div><strong id="pdfPreviewTitle">PDF Report Preview</strong> <span id="pdfPreviewMeta" class="muted" style="color:#cbd5e1;margin-left:8px"></span></div><div class="pdf-preview-actions"><button type="button" class="small" id="pdfPreviewDownloadBtn">Download PDF</button><button type="button" class="secondary small" id="pdfPreviewPrintBtn">Print</button><button type="button" class="secondary small" id="pdfPreviewCloseBtn">Close PDF View</button></div></div><iframe id="pdfPreviewFrame" class="pdf-preview-frame" title="PDF Report Preview"></iframe></div>`;
+<div id="adminTable" style="margin-top:18px"></div>`;
 ['filterDate','filterFrom','filterTo','filterDepartment','filterSemester','filterBlock','filterSlot','sortReports'].forEach(id=>$(id).onchange=renderAdminFiltered);
 $('resetFilters').onclick=()=>{['filterDate','filterFrom','filterTo','filterDepartment','filterSemester','filterBlock','filterSlot'].forEach(id=>$(id).value='');$('sortReports').value='date_desc';renderAdminFiltered()};
-$('refreshAdmin').onclick=loadAdmin;$('csvBtn').onclick=()=>exportCsv(adminRows);$('xlsxBtn').onclick=()=>exportXlsx(adminRows);$('pdfViewBtn').onclick=()=>openPdfView(adminRows,'All Records');$('pdfViewFilteredBtn').onclick=()=>openPdfView(getFilteredAdminRows(),'Filtered Records');$('pdfBtn').onclick=()=>downloadPdfReport(adminRows,'All Records');$('pdfFilteredBtn').onclick=()=>downloadPdfReport(getFilteredAdminRows(),'Filtered Records');$('printBtn').onclick=()=>window.print();$('checkRooms').onclick=checkMissingRooms;$('deleteSelectedBtn').onclick=()=>deleteReportsByIds(getSelectedReportIds(),`${getSelectedReportIds().length} selected report(s)`);$('deleteAllBtn').onclick=()=>deleteReportsByIds(adminRows.map(r=>String(r.id)),`ALL ${adminRows.length} report(s) in the database`);renderAdminFiltered()}
+$('refreshAdmin').onclick=loadAdmin;$('csvBtn').onclick=()=>exportCsv(getFilteredAdminRows());$('xlsxBtn').onclick=()=>exportXlsx(getFilteredAdminRows());$('pdfBtn').onclick=()=>exportStyledPdfReport(getFilteredAdminRows());$('printBtn').onclick=()=>window.print();$('checkRooms').onclick=checkMissingRooms;$('deleteSelectedBtn').onclick=()=>deleteReportsByIds(getSelectedReportIds(),`${getSelectedReportIds().length} selected report(s)`);$('deleteAllBtn').onclick=()=>deleteReportsByIds(adminRows.map(r=>String(r.id)),`ALL ${adminRows.length} report(s) in the database`);renderAdminFiltered()}
 function getFilteredAdminRows(){const dept=$('filterDepartment').value;const rows=adminRows.filter(r=>(!$('filterDate').value||r.exam_date===$('filterDate').value)&&(!$('filterFrom').value||r.exam_date>=$('filterFrom').value)&&(!$('filterTo').value||r.exam_date<=$('filterTo').value)&&(!dept||(r.duty_incidents||[]).some(i=>(i.department||'').trim()===dept))&&(!$('filterSemester').value||r.semester===$('filterSemester').value)&&(!$('filterBlock').value||r.block===$('filterBlock').value)&&(!$('filterSlot').value||r.slot===$('filterSlot').value));const mode=$('sortReports').value;const firstDept=r=>(r.duty_incidents||[]).map(i=>(i.department||'').trim()).filter(Boolean).sort((a,b)=>a.localeCompare(b))[0]||'';const cmp=(a,b)=>String(a??'').localeCompare(String(b??''),undefined,{numeric:true,sensitivity:'base'});rows.sort((a,b)=>{switch(mode){case'date_asc':return cmp(a.exam_date,b.exam_date)||cmp(a.created_at,b.created_at);case'department_asc':return cmp(firstDept(a),firstDept(b))||cmp(a.exam_date,b.exam_date);case'department_desc':return cmp(firstDept(b),firstDept(a))||cmp(a.exam_date,b.exam_date);case'semester_asc':return cmp(a.semester,b.semester)||cmp(a.exam_date,b.exam_date);case'block_asc':return cmp(a.block,b.block)||cmp(a.exam_date,b.exam_date);case'slot_asc':return cmp(a.slot,b.slot)||cmp(a.exam_date,b.exam_date);case'member_asc':return cmp(a.member_name,b.member_name)||cmp(a.exam_date,b.exam_date);default:return cmp(b.exam_date,a.exam_date)||cmp(b.created_at,a.created_at)}});return rows}
 function formatDeptBreakdown(map){const entries=[...map.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));if(!entries.length)return '<div class="dept-breakdown muted">No department cases</div>';return `<div class="dept-breakdown">${entries.map(([dept,cnt])=>`${escapeHtml(dept)}: <b>${cnt}</b>`).join('<br>')}</div>`}
 function renderAdminFiltered(){const rows=getFilteredAdminRows();
@@ -613,11 +606,6 @@ function buildReportMetrics(rows){
     }
   }
   const allOkayTotal=rows.reduce((n,r)=>n+(r.report_flags||[]).filter(f=>normalizeFlag(f.flag)==='All Okay').length,0);
-  const paperBreakdown=new Map();
-  for(const r of rows){
-    const p=(r.paper_starting_status||'Unspecified').trim();
-    paperBreakdown.set(p,(paperBreakdown.get(p)||0)+1);
-  }
   return {
     totalReports:rows.length,
     absentCount:countType('Faculty absent'),
@@ -628,8 +616,7 @@ function buildReportMetrics(rows){
     absentDept:deptByType('Faculty absent'),
     swapDept:deptByType('Swap'),
     replacementDept:deptByType('Replacement'),
-    umcDept:[...umcDept.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])),
-    paperBreakdown:[...paperBreakdown.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))
+    umcDept:[...umcDept.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))
   };
 }
 function formatDutyText(i){
@@ -640,31 +627,30 @@ function formatDutyText(i){
   return `${t} | Assigned Duty: ${assigned} | ${role}${i.remarks?' | Remarks: '+i.remarks:''}`;
 }
 function exportCsv(rows){
-  const headers=['Record #','Date','Semester','Committee Member','Block','Slot','Paper Starting Status','Flags','Duty Incidents (Assigned & In Place)','UMC Details','Remarks'];
+  const headers=['Date','Semester','Committee Member','Block','Slot','Report Room','Monitoring Confirmation','Paper Starting Status','Flags','Duty Incidents (Assigned & In Place)','UMC Details','Remarks'];
   const quote=x=>'"'+String(x??'').replace(/"/g,'""')+'"';
   const lines=[headers.map(quote).join(',')];
-  rows.forEach((r,idx)=>{
+  for(const r of rows){
     lines.push([
-      idx+1,
-      r.exam_date,r.semester,r.member_name,r.block,r.slot,
-      r.paper_starting_status,
+      r.exam_date,r.semester,r.member_name,r.block,r.slot,r.room_number,
+      r.monitoring_confirmation,r.paper_starting_status,
       (r.report_flags||[]).map(x=>normalizeFlag(x.flag)).join('; '),
       (r.duty_incidents||[]).map(formatDutyText).join(' || '),
       (r.umc_incidents||[]).map(u=>`Student: ${u.student_name} (${u.student_reg_no}) | Invigilator: ${u.invigilator_name} | Block ${u.block}, Room ${u.room_number}`).join(' || '),
       r.remarks||''
     ].map(quote).join(','));
-  });
+  }
   const blob=new Blob(['\uFEFF'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
   const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);
-  a.download='examination-monitoring-all-records.csv';
+  a.download='examination-monitoring-reports.csv';
   a.click();
   URL.revokeObjectURL(a.href);
 }
 async function exportXlsx(rows){
   if(!window.ExcelJS){
-    const data=rows.map((r,idx)=>({
-      '#':idx+1,'Examination Date':r.exam_date,'Semester':r.semester,'Committee Member':r.member_name,
+    const data=rows.map(r=>({
+      'Examination Date':r.exam_date,'Semester':r.semester,'Committee Member':r.member_name,
       'Block':r.block,'Slot':r.slot,'Paper Status':r.paper_starting_status,
       'Flags':(r.report_flags||[]).map(x=>normalizeFlag(x.flag)).join('; '),
       'Duty Incidents':(r.duty_incidents||[]).map(formatDutyText).join(' || '),
@@ -672,8 +658,8 @@ async function exportXlsx(rows){
       'Remarks':r.remarks||''
     }));
     const ws=XLSX.utils.json_to_sheet(data);
-    const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'All Exam Reports');
-    XLSX.writeFile(wb,'examination-monitoring-all-records.xlsx');
+    const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Exam Reports');
+    XLSX.writeFile(wb,'examination-monitoring-reports.xlsx');
     return;
   }
   const m=buildReportMetrics(rows);
@@ -683,15 +669,15 @@ async function exportXlsx(rows){
 
   const sumWs=wb.addWorksheet('Executive Summary',{views:[{showGridLines:true}]});
   sumWs.mergeCells('A1:E1');
-  sumWs.getCell('A1').value='DAILY EXAMINATION MONITORING — COMPLETE ALL-RECORDS REPORT';
+  sumWs.getCell('A1').value='DAILY EXAMINATION MONITORING — EXECUTIVE REPORT';
   sumWs.getCell('A1').font={name:'Calibri',size:16,bold:true,color:{argb:'FFFFFFFF'}};
-  sumWs.getCell('A1').fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF0F2342'}};
+  sumWs.getCell('A1').fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF142746'}};
   sumWs.getCell('A1').alignment={vertical:'middle',horizontal:'left',indent:1};
-  sumWs.getRow(1).height=36;
+  sumWs.getRow(1).height=34;
 
   sumWs.mergeCells('A2:E2');
-  sumWs.getCell('A2').value=`Generated: ${new Date().toLocaleString()}   |   Scope: ALL Records (${rows.length})`;
-  sumWs.getCell('A2').font={name:'Calibri',size:10.5,italic:true,color:{argb:'FF1E3A66'}};
+  sumWs.getCell('A2').value=`Generated: ${new Date().toLocaleString()}   |   Filtered Records: ${rows.length}`;
+  sumWs.getCell('A2').font={name:'Calibri',size:10,italic:true,color:{argb:'FF334155'}};
   sumWs.getCell('A2').fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFE9EEF7'}};
   sumWs.getRow(2).height=22;
 
@@ -703,12 +689,9 @@ async function exportXlsx(rows){
     ['UMC Cases',m.umcTotal],
     ['All Okay Flags',m.allOkayTotal]
   ];
-  const kh=sumWs.addRow(['Key Metric','Count']);
-  kh.height=24;
-  kh.eachCell(c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF1E3A66'}};});
+  sumWs.addRow(['Metric','Count']).eachCell(c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF1E3A66'}};});
   kpis.forEach(([k,v],idx)=>{
     const row=sumWs.addRow([k,v]);
-    row.height=21;
     row.getCell(1).font={bold:true,color:{argb:'FF0F172A'}};
     row.getCell(2).numFmt='#,##0';
     row.getCell(2).alignment={horizontal:'right'};
@@ -716,38 +699,16 @@ async function exportXlsx(rows){
     row.eachCell(c=>{c.fill={type:'pattern',pattern:'solid',fgColor:{argb:bg}};c.border={top:{style:'thin',color:{argb:'FFE2E8F0'}},bottom:{style:'thin',color:{argb:'FFE2E8F0'}},left:{style:'thin',color:{argb:'FFE2E8F0'}},right:{style:'thin',color:{argb:'FFE2E8F0'}}};});
   });
 
-  sumWs.addRow([]);
-  const deptHeader=sumWs.addRow(['Department Breakdown','Absent','Swaps','Replacements','UMC']);
-  deptHeader.height=24;
-  deptHeader.eachCell(c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF0F2342'}};});
-  const allDepts=new Set([
-    ...m.absentDept.map(x=>x[0]),
-    ...m.swapDept.map(x=>x[0]),
-    ...m.replacementDept.map(x=>x[0]),
-    ...m.umcDept.map(x=>x[0])
-  ]);
-  const toMap=arr=>new Map(arr);
-  const absMap=toMap(m.absentDept),swpMap=toMap(m.swapDept),repMap=toMap(m.replacementDept),umcMap=toMap(m.umcDept);
-  [...allDepts].sort((a,b)=>a.localeCompare(b)).forEach((d,idx)=>{
-    const r=sumWs.addRow([d,absMap.get(d)||0,swpMap.get(d)||0,repMap.get(d)||0,umcMap.get(d)||0]);
-    r.height=20;
-    const bg=idx%2===0?'FFF8FAFC':'FFFFFFFF';
-    r.eachCell((c,ci)=>{
-      c.fill={type:'pattern',pattern:'solid',fgColor:{argb:bg}};
-      if(ci>1){c.numFmt='#,##0';c.alignment={horizontal:'right'};}
-      c.border={top:{style:'thin',color:{argb:'FFE2E8F0'}},bottom:{style:'thin',color:{argb:'FFE2E8F0'}},left:{style:'thin',color:{argb:'FFE2E8F0'}},right:{style:'thin',color:{argb:'FFE2E8F0'}}};
-    });
-  });
-  sumWs.columns=[{width:32},{width:14},{width:14},{width:16},{width:14}];
+  sumWs.columns=[{width:28},{width:14},{width:28},{width:14},{width:28}];
 
-  const repWs=wb.addWorksheet('All Monitoring Records',{views:[{state:'frozen',ySplit:3}]});
-  repWs.mergeCells('A1:K1');
-  repWs.getCell('A1').value='COMPLETE EXAMINATION MONITORING RECORDS (ALL RECORDS)';
+  const repWs=wb.addWorksheet('Monitoring Reports',{views:[{state:'frozen',ySplit:3}]});
+  repWs.mergeCells('A1:J1');
+  repWs.getCell('A1').value='DETAILED EXAMINATION MONITORING RECORDS';
   repWs.getCell('A1').font={name:'Calibri',size:14,bold:true,color:{argb:'FFFFFFFF'}};
-  repWs.getCell('A1').fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF0F2342'}};
-  repWs.getRow(1).height=32;
+  repWs.getCell('A1').fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF142746'}};
+  repWs.getRow(1).height=30;
 
-  const headers=['#','Date','Semester','Committee Member','Block','Slot','Paper Status','Flags','Duty Incidents (Assigned vs In Place)','UMC Cases','Remarks'];
+  const headers=['Date','Semester','Committee Member','Block','Slot','Paper Status','Flags','Duty Incidents (Assigned vs In Place)','UMC Cases','Remarks'];
   const hRow=repWs.addRow(headers);
   hRow.height=26;
   hRow.eachCell(c=>{
@@ -755,11 +716,10 @@ async function exportXlsx(rows){
     c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF1E3A66'}};
     c.alignment={vertical:'middle',horizontal:'left',wrapText:true};
   });
-  repWs.autoFilter={from:'A3',to:'K3'};
+  repWs.autoFilter={from:'A3',to:'J3'};
 
   rows.forEach((r,idx)=>{
     const row=repWs.addRow([
-      idx+1,
       r.exam_date||'',
       r.semester||'',
       r.member_name||'',
@@ -781,260 +741,79 @@ async function exportXlsx(rows){
     const incLines=Math.max(1,(r.duty_incidents||[]).length*2,(r.umc_incidents||[]).length);
     row.height=Math.max(24,incLines*16);
   });
-  repWs.columns=[{width:6},{width:13},{width:14},{width:22},{width:10},{width:10},{width:15},{width:18},{width:54},{width:36},{width:28}];
+  repWs.columns=[{width:13},{width:14},{width:22},{width:10},{width:10},{width:15},{width:18},{width:52},{width:36},{width:28}];
 
   const buf=await wb.xlsx.writeBuffer();
   const blob=new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
   const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);
-  a.download='examination-monitoring-all-records.xlsx';
+  a.download='examination-monitoring-reports.xlsx';
   a.click();
   URL.revokeObjectURL(a.href);
 }
-let currentPdfRows = [];
-let currentPdfScope = 'All Records';
-let currentPdfBlobUrl = null;
-let currentPdfFilename = 'examination-monitoring-report.pdf';
-
-function sanitizePdfText(v){
-  return String(v ?? '')
-    .replace(/[\u2018\u2019]/g, "'")
-    .replace(/[\u201C\u201D]/g, '"')
-    .replace(/[\u2014\u2013]/g, '-')
-    .replace(/\u2026/g, '...')
-    .replace(/\u00B7/g, '|')
-    .replace(/\u2014/g, '-')
-    .replace(/—/g, '-')
-    .replace(/·/g, '|')
-    .replace(/[^\x20-\x7E\n]/g, ' ');
+function exportStyledPdfReport(rows){
+  const m=buildReportMetrics(rows);
+  const dateFilter=$('filterDate')?.value||'All';
+  const deptFilter=$('filterDepartment')?.value||'All';
+  const semFilter=$('filterSemester')?.value||'All';
+  const blockFilter=$('filterBlock')?.value||'All';
+  const slotFilter=$('filterSlot')?.value||'All';
+  const win=window.open('','_blank','noopener,noreferrer');
+  if(!win){alert('Please allow pop-ups to generate the styled PDF report.');return;}
+  const rowsHtml=rows.map((r,i)=>`
+    <tr class="${i%2===1?'alt':''}">
+      <td><strong>${escapeHtml(fmtDate(r.exam_date))}</strong><br><span class="sub">${escapeHtml(r.semester||'')}</span></td>
+      <td>${escapeHtml(r.member_name||'—')}</td>
+      <td><span class="badge">${escapeHtml(r.block||'—')}</span> / Slot ${escapeHtml(r.slot||'—')}</td>
+      <td><span class="status">${escapeHtml(r.paper_starting_status||'—')}</span></td>
+      <td>${(r.report_flags||[]).map(f=>`<span class="pill">${escapeHtml(normalizeFlag(f.flag))}</span>`).join(' ')||'—'}</td>
+      <td>${(r.duty_incidents||[]).map(formatDutyIncident).join('<hr class="sep">')||'—'}</td>
+      <td>${(r.umc_incidents||[]).map(u=>`<strong>${escapeHtml(u.student_name)}</strong> (${escapeHtml(u.student_reg_no)})<br><span class="sub">Invigilator: ${escapeHtml(u.invigilator_name)} · Block ${escapeHtml(u.block)}, Room ${escapeHtml(u.room_number)}</span>`).join('<hr class="sep">')||'—'}</td>
+      <td>${escapeHtml(r.remarks||'—')}</td>
+    </tr>`).join('');
+  win.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>Examination Monitoring Report</title>
+  <style>
+    @page{size:A4 landscape;margin:12mm}
+    body{font-family:Inter,system-ui,-apple-system,Arial,sans-serif;color:#0f172a;margin:0;background:#fff}
+    .banner{background:linear-gradient(135deg,#0f2342,#1d4ed8);color:#fff;padding:18px 22px;border-radius:10px;display:flex;justify-content:space-between;align-items:flex-end}
+    .banner h1{margin:0;font-size:20px;letter-spacing:.2px}
+    .banner .meta{font-size:11px;opacity:.92;text-align:right;line-height:1.5}
+    .filters{margin:10px 0 14px;font-size:11px;color:#475569;background:#f8fafc;border:1px solid #e2e8f0;padding:8px 12px;border-radius:8px}
+    .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:14px}
+    .kpi{border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;background:#f8fafc}
+    .kpi span{font-size:10px;text-transform:uppercase;color:#64748b;font-weight:700;letter-spacing:.4px}
+    .kpi strong{display:block;font-size:18px;color:#0f2342;margin-top:2px}
+    table{width:100%;border-collapse:collapse;font-size:10px}
+    th{background:#0f2342;color:#fff;text-align:left;padding:7px 8px;font-weight:600;border:1px solid #0f2342}
+    td{padding:7px 8px;border:1px solid #e2e8f0;vertical-align:top;line-height:1.38}
+    tr.alt td{background:#f8fafc}
+    .pill{display:inline-block;background:#e0e7ff;color:#1e3a8a;padding:1px 6px;border-radius:999px;font-size:9px;font-weight:600;margin:1px}
+    .badge{display:inline-block;background:#f1f5f9;border:1px solid #cbd5e1;padding:1px 5px;border-radius:4px;font-weight:700}
+    .status{font-weight:600;color:#0f172a}
+    .sub{color:#64748b;font-size:9px}
+    .sep{border:0;border-top:1px dashed #cbd5e1;margin:4px 0}
+    .footer{margin-top:12px;display:flex;justify-content:space-between;font-size:9.5px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:8px}
+    @media print{.no-print{display:none}}
+  </style></head><body>
+  <div class="banner">
+    <div><h1>Daily Examination Monitoring — Official Report</h1><div style="font-size:11.5px;opacity:.9;margin-top:3px">Committee Monitoring, Duty Assignment &amp; Incident Summary</div></div>
+    <div class="meta">Generated: ${escapeHtml(new Date().toLocaleString())}<br>Total Records: <strong>${rows.length}</strong></div>
+  </div>
+  <div class="filters"><strong>Active Filters:</strong> Date: ${escapeHtml(dateFilter)} · Department: ${escapeHtml(deptFilter)} · Semester: ${escapeHtml(semFilter)} · Block: ${escapeHtml(blockFilter)} · Slot: ${escapeHtml(slotFilter)}</div>
+  <div class="kpis">
+    <div class="kpi"><span>Reports</span><strong>${m.totalReports}</strong></div>
+    <div class="kpi"><span>Absent Duties</span><strong>${m.absentCount}</strong></div>
+    <div class="kpi"><span>Swaps</span><strong>${m.swapCount}</strong></div>
+    <div class="kpi"><span>Replacements</span><strong>${m.replacementCount}</strong></div>
+    <div class="kpi"><span>UMC Cases</span><strong>${m.umcTotal}</strong></div>
+    <div class="kpi"><span>All Okay</span><strong>${m.allOkayTotal}</strong></div>
+  </div>
+  <table><thead><tr><th>Date / Sem</th><th>Committee Member</th><th>Block / Slot</th><th>Paper Status</th><th>Flags</th><th>Duty Incidents (Assigned vs In Place)</th><th>UMC Details</th><th>Remarks</th></tr></thead><tbody>${rowsHtml||'<tr><td colspan="8">No records match the current filters.</td></tr>'}</tbody></table>
+  <div class="footer"><span>Confidential — Examination Monitoring Committee</span><span class="no-print"><button onclick="window.print()">Print / Save PDF</button></span></div>
+  </body></html>`);
+  win.document.close();
+  setTimeout(()=>win.print(),350);
 }
-
-function wrapPdfLines(text, maxChars){
-  const clean = sanitizePdfText(text);
-  const paras = clean.split('\n');
-  const out = [];
-  for(const p of paras){
-    const words = p.trim().split(/\s+/).filter(Boolean);
-    if(!words.length){ out.push(''); continue; }
-    let line = words[0];
-    for(let i=1;i<words.length;i++){
-      const next = line + ' ' + words[i];
-      if(next.length <= maxChars){ line = next; }
-      else { out.push(line); line = words[i]; }
-    }
-    out.push(line);
-  }
-  return out.length ? out : [''];
-}
-
-async function generateRealPdfBlob(rows, scopeLabel='All Records'){
-  const m = buildReportMetrics(rows);
-  const pdfLib = window.PDFLib;
-  if(!pdfLib || !pdfLib.PDFDocument){
-    throw new Error('PDF library failed to load. Check internet access to jsdelivr CDN.');
-  }
-  const { PDFDocument, StandardFonts, rgb } = pdfLib;
-  const doc = await PDFDocument.create();
-  const fontRegular = await doc.embedFont(StandardFonts.Helvetica);
-  const fontBold = await doc.embedFont(StandardFonts.HelveticaBold);
-
-  const pageW = 841.89; // A4 landscape
-  const pageH = 595.28;
-  const margin = 28;
-  const navy = rgb(0.06, 0.14, 0.27);
-  const blue = rgb(0.09, 0.31, 0.65);
-  const slate = rgb(0.39, 0.45, 0.55);
-  const ink = rgb(0.09, 0.13, 0.20);
-  const lightBg = rgb(0.97, 0.98, 0.99);
-  const borderCol = rgb(0.84, 0.88, 0.93);
-  const white = rgb(1, 1, 1);
-
-  const cols = [
-    { key:'num', title:'#', w:24 },
-    { key:'date', title:'Date / Sem', w:72 },
-    { key:'member', title:'Member', w:86 },
-    { key:'blk', title:'Blk/Slot', w:56 },
-    { key:'status', title:'Paper', w:62 },
-    { key:'flags', title:'Flags', w:74 },
-    { key:'duty', title:'Duty Incidents (Assigned & In Place)', w:212 },
-    { key:'umc', title:'UMC Details', w:112 },
-    { key:'rem', title:'Remarks', w:88 }
-  ];
-
-  const drawHeader = (page, pageNum, totalPages) => {
-    page.drawRectangle({ x: margin, y: pageH - 72, width: pageW - margin*2, height: 48, color: navy });
-    page.drawText(sanitizePdfText('Daily Examination Monitoring - Official PDF Report'), {
-      x: margin + 14, y: pageH - 46, size: 14, font: fontBold, color: white
-    });
-    page.drawText(sanitizePdfText(`Scope: ${scopeLabel} (${rows.length} records)   |   Generated: ${new Date().toLocaleString()}`), {
-      x: margin + 14, y: pageH - 63, size: 8.5, font: fontRegular, color: rgb(0.84, 0.90, 0.98)
-    });
-
-    // KPI strip on page 1
-    if(pageNum === 1){
-      const kpis = [
-        ['Reports', m.totalReports],
-        ['Absent', m.absentCount],
-        ['Swaps', m.swapCount],
-        ['Replacements', m.replacementCount],
-        ['UMC', m.umcTotal],
-        ['All Okay', m.allOkayTotal]
-      ];
-      const kw = (pageW - margin*2 - 5*6) / 6;
-      kpis.forEach(([label, val], idx) => {
-        const kx = margin + idx*(kw+6);
-        const ky = pageH - 114;
-        page.drawRectangle({ x: kx, y: ky, width: kw, height: 34, color: lightBg, borderColor: borderCol, borderWidth: 0.8 });
-        page.drawRectangle({ x: kx, y: ky + 31, width: kw, height: 3, color: blue });
-        page.drawText(sanitizePdfText(String(label).toUpperCase()), { x: kx + 8, y: ky + 20, size: 7, font: fontBold, color: slate });
-        page.drawText(sanitizePdfText(String(val)), { x: kx + 8, y: ky + 7, size: 12, font: fontBold, color: navy });
-      });
-    }
-
-    const tableTop = pageNum === 1 ? pageH - 130 : pageH - 88;
-    let tx = margin;
-    page.drawRectangle({ x: margin, y: tableTop - 20, width: pageW - margin*2, height: 20, color: blue });
-    cols.forEach(c => {
-      page.drawText(sanitizePdfText(c.title), { x: tx + 4, y: tableTop - 13, size: 7.5, font: fontBold, color: white });
-      tx += c.w;
-    });
-
-    // Footer
-    page.drawLine({ start: { x: margin, y: 24 }, end: { x: pageW - margin, y: 24 }, thickness: 0.6, color: borderCol });
-    page.drawText(sanitizePdfText(`Official Examination Monitoring Archive - ${scopeLabel}`), { x: margin, y: 12, size: 7.5, font: fontRegular, color: slate });
-    page.drawText(sanitizePdfText(`Page ${pageNum} of ${totalPages}`), { x: pageW - margin - 65, y: 12, size: 7.5, font: fontBold, color: slate });
-
-    return tableTop - 20;
-  };
-
-  // Pre-build row layouts to know total pages
-  const layouts = rows.map((r, i) => {
-    const dutyLines = (r.duty_incidents||[]).length
-      ? (r.duty_incidents||[]).flatMap((inc, idx) => {
-          const base = formatDutyText(inc);
-          return wrapPdfLines((idx?'- ':'') + base, 42);
-        })
-      : ['-'];
-    const umcLines = (r.umc_incidents||[]).length
-      ? (r.umc_incidents||[]).flatMap(u => wrapPdfLines(`${u.student_name} (${u.student_reg_no}) - ${u.invigilator_name} [Blk ${u.block}, Rm ${u.room_number}]`, 22))
-      : ['-'];
-    const cells = {
-      num: [String(i+1)],
-      date: wrapPdfLines(`${r.exam_date||''}\n${r.semester||''}`, 14),
-      member: wrapPdfLines(r.member_name||'-', 17),
-      blk: wrapPdfLines(`${r.block||'-'} / S${r.slot||'-'}`, 11),
-      status: wrapPdfLines(r.paper_starting_status||'-', 12),
-      flags: wrapPdfLines((r.report_flags||[]).map(f=>normalizeFlag(f.flag)).join(', ')||'-', 14),
-      duty: dutyLines,
-      umc: umcLines,
-      rem: wrapPdfLines(r.remarks||'-', 17)
-    };
-    const maxLines = Math.max(...cols.map(c => (cells[c.key]||['']).length));
-    const height = Math.max(18, maxLines * 9.5 + 8);
-    return { cells, height };
-  });
-
-  const pagesData = [];
-  let curPageRows = [];
-  let curY = pageH - 150;
-  let isFirst = true;
-  const usableBottom = 36;
-  for(const item of layouts){
-    if(curY - item.height < usableBottom){
-      pagesData.push(curPageRows);
-      curPageRows = [];
-      isFirst = false;
-      curY = pageH - 108;
-    }
-    curPageRows.push(item);
-    curY -= item.height;
-  }
-  pagesData.push(curPageRows);
-  const totalPages = pagesData.length;
-
-  pagesData.forEach((pRows, pIdx) => {
-    const page = doc.addPage([pageW, pageH]);
-    let y = drawHeader(page, pIdx + 1, totalPages);
-    pRows.forEach((item, rIdx) => {
-      const rowY = y - item.height;
-      if(rIdx % 2 === 1){
-        page.drawRectangle({ x: margin, y: rowY, width: pageW - margin*2, height: item.height, color: lightBg });
-      }
-      let cx = margin;
-      cols.forEach(c => {
-        page.drawRectangle({ x: cx, y: rowY, width: c.w, height: item.height, borderColor: borderCol, borderWidth: 0.5 });
-        const lines = item.cells[c.key] || ['-'];
-        let ly = y - 10;
-        for(const line of lines){
-          if(ly < rowY + 3) break;
-          page.drawText(line, { x: cx + 3.5, y: ly, size: 7.2, font: c.key==='num'?fontBold:fontRegular, color: ink });
-          ly -= 9.5;
-        }
-        cx += c.w;
-      });
-      y = rowY;
-    });
-  });
-
-  const bytes = await doc.save();
-  return new Blob([bytes], { type: 'application/pdf' });
-}
-
-function makePdfFilename(scopeLabel){
-  const slug = String(scopeLabel||'report').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-  const stamp = new Date().toISOString().slice(0,10);
-  return `examination-monitoring-${slug}-${stamp}.pdf`;
-}
-
-async function openPdfView(rows, scopeLabel='All Records'){
-  currentPdfRows = rows;
-  currentPdfScope = scopeLabel;
-  currentPdfFilename = makePdfFilename(scopeLabel);
-  const panel = $('pdfPreviewPanel');
-  const frame = $('pdfPreviewFrame');
-  $('pdfPreviewTitle').textContent = `PDF View - ${scopeLabel}`;
-  $('pdfPreviewMeta').textContent = `Generating PDF (${rows.length} record(s))...`;
-  panel.classList.remove('hidden');
-  panel.scrollIntoView({behavior:'smooth',block:'start'});
-  try{
-    const blob = await generateRealPdfBlob(rows, scopeLabel);
-    if(currentPdfBlobUrl) URL.revokeObjectURL(currentPdfBlobUrl);
-    currentPdfBlobUrl = URL.createObjectURL(blob);
-    frame.src = currentPdfBlobUrl;
-    $('pdfPreviewMeta').textContent = `${rows.length} record(s) - ${currentPdfFilename}`;
-  }catch(err){
-    $('pdfPreviewMeta').textContent = 'PDF generation error';
-    frame.srcdoc = `<div style="font-family:sans-serif;padding:24px;color:#9c2620"><h3>Could not render PDF</h3><p>${escapeHtml(err.message)}</p></div>`;
-  }
-}
-
-async function downloadPdfReport(rows, scopeLabel='All Records'){
-  const filename = makePdfFilename(scopeLabel);
-  try{
-    const blob = await generateRealPdfBlob(rows, scopeLabel);
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(()=>URL.revokeObjectURL(url), 4000);
-    msg('adminActionMsg', `Downloaded ${escapeHtml(filename)} (${rows.length} records).`);
-  }catch(err){
-    msg('adminActionMsg', `PDF download failed: ${escapeHtml(err.message)}`, true);
-  }
-}
-
-if($('pdfPreviewDownloadBtn'))$('pdfPreviewDownloadBtn').onclick=()=>downloadPdfReport(currentPdfRows,currentPdfScope);
-if($('pdfPreviewPrintBtn'))$('pdfPreviewPrintBtn').onclick=()=>{
-  if(currentPdfBlobUrl){
-    const w=window.open(currentPdfBlobUrl,'_blank','noopener,noreferrer');
-    if(w)w.onload=()=>w.print();
-  }
-};
-if($('pdfPreviewCloseBtn'))$('pdfPreviewCloseBtn').onclick=()=>$('pdfPreviewPanel').classList.add('hidden');
-
 </script><div id="editModalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
   <div class="modal">
     <div class="modal-head">
