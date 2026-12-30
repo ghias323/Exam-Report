@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Examination Committee Command Center | COMSATS Sahiwal</title>
+<style>
+:root{--navy:#102b46;--blue:#1769aa;--blue2:#eaf3fb;--ink:#1c2b3a;--muted:#6c7b8b;--line:#e4eaf0;--bg:#f4f7fa;--white:#fff;--green:#16845b;--amber:#b7791f;--red:#c0392b;--shadow:0 8px 24px rgba(16,43,70,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.45 Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}
+.app{display:flex;min-height:100vh}.sidebar{width:252px;background:var(--navy);color:#fff;padding:22px 15px;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:5}
+.brand{display:flex;gap:11px;align-items:center;padding:4px 9px 24px;border-bottom:1px solid #ffffff24}.logo{width:42px;height:42px;border-radius:11px;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:17px}.brand b{display:block;font-size:14px;line-height:1.25}.brand small{color:#b8c8d8;font-size:11px}
+.nav{margin-top:20px;display:grid;gap:5px}.nav button{border:0;background:transparent;color:#c9d6e2;text-align:left;padding:12px 13px;border-radius:9px;font-size:13px;cursor:pointer}.nav button.active,.nav button:hover{background:#ffffff18;color:#fff}.nav button span{display:inline-block;width:25px;font-size:16px}.sidefoot{margin-top:auto;color:#b8c8d8;font-size:11px;padding:15px 9px;border-top:1px solid #ffffff24}
+.main{margin-left:252px;width:calc(100% - 252px);padding:25px 30px 45px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:24px}.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}.top h1{margin:4px 0 0;font-size:25px;color:var(--navy)}.top p{margin:4px 0 0;color:var(--muted)}.topright{display:flex;gap:10px;align-items:center}.pill{padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--muted);font-size:12px}.role{border:1px solid var(--line);border-radius:9px;padding:9px;background:#fff;color:var(--ink)}
+.btn{border:0;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer;background:var(--blue);color:#fff}.btn.secondary{background:#fff;color:var(--navy);border:1px solid var(--line)}.btn.green{background:var(--green)}.btn.small{padding:7px 10px;font-size:12px}.notice{background:#fff8e8;border:1px solid #f1d9a5;color:#79551b;padding:11px 14px;border-radius:9px;margin-bottom:18px;font-size:12px}
+.page{display:none}.page.active{display:block}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:17px;box-shadow:var(--shadow)}.kpi .label{color:var(--muted);font-size:12px}.kpi .value{font-size:28px;font-weight:800;color:var(--navy);margin:7px 0 2px}.kpi .sub{font-size:11px;color:var(--muted)}.kpi .icon{float:right;width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:var(--blue2);color:var(--blue);font-size:17px}
+.grid2{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-bottom:18px}.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--shadow);min-width:0}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.panel h3{margin:0;color:var(--navy);font-size:15px}.muted{color:var(--muted);font-size:12px}.barrow{display:grid;grid-template-columns:78px 1fr 35px;gap:10px;align-items:center;margin:13px 0;font-size:12px}.track{height:9px;background:#edf1f5;border-radius:99px;overflow:hidden}.fill{height:100%;background:var(--blue);border-radius:99px}.issue{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.issue:last-child{border:0}.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:8px;background:var(--amber)}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.filters input,.filters select,.field input,.field select,.field textarea{border:1px solid #dbe3eb;border-radius:8px;padding:10px 11px;background:#fff;color:var(--ink);font:inherit;min-width:0}.filters input,.filters select{font-size:12px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;min-width:850px}th{background:#f5f8fb;color:#5b6b7b;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.45px;padding:12px 11px;white-space:nowrap}td{padding:11px;border-top:1px solid var(--line);font-size:12px;vertical-align:top}tr:hover td{background:#fbfdff}.status{display:inline-block;padding:4px 8px;border-radius:99px;font-size:10px;font-weight:800;background:#e9f6ef;color:var(--green)}.status.issue{background:#fff1ed;color:var(--red);border:0}.status.pending{background:#fff6e5;color:var(--amber)}
+.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:12px;font-weight:700;color:#435467}.field input,.field select,.field textarea{width:100%}.field textarea{min-height:76px;resize:vertical}.field.full{grid-column:1/-1}.formactions{display:flex;justify-content:flex-end;gap:9px;margin-top:17px}.hidden{display:none!important}
+.memberrow{display:grid;grid-template-columns:1.5fr 1fr 110px;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:12px}.avatar{width:32px;height:32px;border-radius:50%;background:var(--blue2);color:var(--blue);display:inline-grid;place-items:center;font-weight:800;margin-right:9px}
+.issuechoices{display:flex;flex-wrap:wrap;gap:9px}.issuechoices label{display:flex;align-items:center;gap:7px;border:1px solid #dbe3eb;background:#f8fafc;border-radius:8px;padding:9px 11px;font-size:12px;font-weight:600}.issuechoices input{accent-color:var(--blue)}.empty{padding:28px;text-align:center;color:var(--muted)}.toast{position:fixed;right:22px;bottom:22px;background:#173b5c;color:#fff;padding:12px 16px;border-radius:9px;box-shadow:var(--shadow);display:none;z-index:10}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.formgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.sidebar{width:66px;padding:15px 8px}.brand{padding:4px 4px 18px}.brand div:last-child,.nav button .navtxt,.sidefoot{display:none}.logo{width:46px}.nav button{padding:12px 10px;text-align:center}.nav button span{width:auto}.main{margin-left:66px;width:calc(100% - 66px);padding:18px 13px}.top{align-items:flex-start;flex-direction:column}.top h1{font-size:21px}.cards{gap:9px}.kpi{padding:12px}.kpi .value{font-size:23px}.formgrid{grid-template-columns:1fr}.topright{flex-wrap:wrap}.pill{display:none}}
+
+.duty-incident-card{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:10px;padding:14px;margin:10px 0;background:#fbfdff}
+.duty-incident-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.duty-incident-head strong{color:var(--navy)}
+.duty-incident-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.duty-incident-grid .field{margin:0}
+.duty-incident-card .remove-duty{padding:5px 10px;font-size:12px}
+@media(max-width:650px){.duty-incident-grid{grid-template-columns:1fr}}
+
+body.member-only .sidebar,
+body.member-only .topright,
+body.member-only .notice{display:none!important}
+body.member-only .main{margin-left:0!important;width:100%!important;max-width:960px;margin:0 auto!important;padding:24px 18px 45px}
+body.member-only .page{display:none!important}
+body.member-only .page#submit{display:block!important}
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body><div class="app">
+<aside class="sidebar"><div class="brand"><div class="logo">C</div><div><b>EXAMINATION<br>COMMAND CENTER</b><small>COMSATS · SAHIWAL CAMPUS</small></div></div>
+<nav class="nav">
+<button class="active" data-page="overview"><span>▦</span><span class="navtxt">Dashboard Overview</span></button>
+<button data-page="reports"><span>▤</span><span class="navtxt">All Examination Reports</span></button>
+<button data-page="submit"><span>＋</span><span class="navtxt">Submit Daily Report</span></button>
+<button data-page="members"><span>♙</span><span class="navtxt">Committee Members</span></button>
+<button data-page="analytics"><span>▥</span><span class="navtxt">Analytics & Issues</span></button>
+<button data-page="settings"><span>⚙</span><span class="navtxt">System & Data</span></button>
+</nav><div class="sidefoot">Examination Monitoring<br>Academic Operations</div></aside>
+<main class="main">
+<header class="top"><div><div class="eyebrow">COMSATS University Islamabad · Sahiwal</div><h1 id="pageTitle">Examination Committee Dashboard</h1><p id="pageDesc">Daily examination monitoring, reporting and committee oversight.</p></div><div class="topright"><span class="pill" id="todayLabel"></span><select class="role" id="roleMode" title="Preview role"><option value="admin">Chairperson / Super Admin</option><option value="member">Committee Member view</option></select><button class="btn" onclick="showPage('submit')">＋ New Report</button></div></header>
+<div class="notice"><b>Prototype / local preview:</b> FA26 workspace starts empty. New entries are saved in this browser only. Supabase authentication, secure multi-user storage and live synchronization must be connected before institutional deployment.</div>
+
+<section class="page active" id="overview">
+<div class="cards">
+<div class="kpi"><span class="icon">▤</span><div class="label">Total Reports</div><div class="value" id="kTotal">269</div><div class="sub">Current semester records</div></div>
+<div class="kpi"><span class="icon">✓</span><div class="label">All OKAY Reports</div><div class="value" id="kOkay">—</div><div class="sub">No issue indicated in source</div></div>
+<div class="kpi"><span class="icon">!</span><div class="label">Issue / Exception Records</div><div class="value" id="kIssues">—</div><div class="sub">Room, invigilator or paper issues</div></div>
+<div class="kpi"><span class="icon">◷</span><div class="label">Late Paper Starts</div><div class="value" id="kLate">—</div><div class="sub">Paper starts marked Late</div></div>
+</div>
+<div class="grid2"><div class="panel"><div class="panelhead"><h3>Reports by Block</h3><span class="muted">Imported data</span></div><div id="blockChart"></div></div>
+<div class="panel"><div class="panelhead"><h3>Examination Monitoring Snapshot</h3><span class="muted">Issue indicators</span></div><div id="issueSummary"></div></div></div>
+<div class="panel"><div class="panelhead"><h3>Latest Examination Reports</h3><button class="btn secondary small" onclick="showPage('reports')">View all reports →</button></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Committee Member</th><th>Block</th><th>Room / Details</th><th>Slot</th><th>Paper Starts</th><th>Final Status</th></tr></thead><tbody id="latestRows"></tbody></table></div></div>
+</section>
+
+<section class="page" id="reports"><div class="panel"><div class="panelhead"><h3>All Examination Reports</h3><div><button class="btn secondary small" onclick="exportCSV()">Export CSV</button> <button class="btn small" onclick="downloadJSON()">Backup JSON</button></div></div>
+<div class="filters"><input id="q" placeholder="Search member, room, department..." oninput="renderReports()"><input type="date" id="fDate" onchange="renderReports()"><select id="fBlock" onchange="renderReports()"><option value="">All Blocks</option></select><select id="fSlot" onchange="renderReports()"><option value="">All Slots</option></select><select id="fStatus" onchange="renderReports()"><option value="">All statuses</option><option>ALL OKAY</option><option>Issue Reported</option><option>Needs follow-up</option></select><button class="btn secondary small" onclick="clearFilters()">Clear filters</button></div>
+<div class="tablewrap"><table><thead><tr><th>Timestamp</th><th>Member</th><th>Date</th><th>Semester</th><th>Block</th><th>Room / Issue Details</th><th>Slot</th><th>Paper</th><th>Invigilator</th><th>Final status</th></tr></thead><tbody id="reportRows"></tbody></table></div><div class="muted" id="reportCount" style="margin-top:10px"></div></div></section>
+
+<section class="page" id="submit"><div class="panel"><div class="panelhead"><div><h3>Daily Examination Monitoring Report</h3><div class="muted">Complete one report for each room / slot monitored.</div></div><span class="status">New submission</span></div>
+<form id="reportForm"><div class="formgrid">
+<div class="field"><label>Committee Member Name *</label><input id="memberName" required placeholder="Enter your full name"></div>
+<div class="field"><label>Current Semester *</label><input id="semester" value="FA26" required placeholder="e.g. FA26"></div>
+<div class="field"><label>Examination Date *</label><input id="examDate" type="date" required></div>
+<div class="field"><label>Block *</label><select id="block" required><option value="">Select block</option><option>A</option><option>B</option><option>C</option><option>D</option><option>W</option><option>Other</option></select></div>
+
+<div class="field"><label>Examination Slot *</label><select id="slot" required><option value="">Select slot</option><option>1</option><option>2</option><option>3</option><option>4</option><option>Other</option></select></div>
+<div class="field"><label>Monitoring Confirmation *</label><select id="confirmation" required><option value="Confirmed">Confirmed — physically checked</option><option value="Needs follow-up">Needs follow-up / not fully verified</option></select></div>
+<div class="field"><label>Paper Starting Status *</label><select id="paper"><option>On Time</option><option>Late</option><option>Not Started</option><option>Not Verified</option></select></div>
+<div class="field hidden" id="lateReasonWrap"><label>Reason paper was late *</label><input id="lateReason" placeholder="Reason for delay"></div>
+<div class="field hidden" id="paperMinutesWrap"><label>How many minutes late? *</label><input id="paperMinutes" type="number" min="1" placeholder="e.g. 10"></div>
+<div class="field hidden" id="departmentWrap"><label id="departmentLabel">Department of Assigned Invigilator *</label><input id="department" placeholder="Department of the invigilator assigned to duty (e.g. CS, ME, CVE)"></div>
+<div class="field hidden" id="invigilatorWrap"><label id="invigilatorLabel">Invigilator Name (Assigned Duty) *</label><input id="invigilator" placeholder="Name of invigilator assigned to this room / paper"></div>
+
+<div class="field hidden" id="roomWrap"><label>Room Number / Room(s) *</label><input id="room" placeholder="Enter the room where the confirmed issue occurred"></div>
+<div class="field hidden" id="facultyIncidentWrap"><label>Absent / affected faculty member(s)</label><input id="facultyAbsent" placeholder="Name(s) of absent / affected faculty"></div>
+<div class="field hidden" id="facultySwappedWrap"><label>Invigilator / Faculty Swapped With or Replacing *</label><input id="facultySwapped" placeholder="Name of the person who replaced or swapped with the assigned invigilator"></div>
+<div class="field hidden" id="otherIssueWrap"><label>Other room / examination issue details *</label><input id="otherIssue" placeholder="Describe the issue"></div>
+<div class="field full"><label>Confirmed room / faculty incidents (select all that apply)</label><div class="issuechoices"><label><input type="checkbox" name="issueTypes" value="Faculty absent"> Faculty absent</label><label><input type="checkbox" name="issueTypes" value="Swap"> Swap</label><label><input type="checkbox" name="issueTypes" value="Replacement"> Replacement</label><label><input type="checkbox" name="issueTypes" value="UMC"> UMC</label><label><input type="checkbox" name="issueTypes" value="Room issue"> Room issue</label></div></div>
+<div class="field full hidden" id="umcWrap">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+  <label style="margin:0">UMC Case Details</label>
+  <button type="button" class="btn secondary" id="addUmcCase">+ Add another UMC case</button>
+ </div>
+ <p class="muted" style="margin:6px 0 10px">Add a separate entry for each UMC case observed in this slot.</p>
+ <div id="umcCaseRows"></div>
+</div>
+<div class="field full hidden" id="dutyIncidentsWrap">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+  <label style="margin:0">Individual Invigilator Duty Incidents</label>
+  <button type="button" class="btn secondary" id="addDutyIncident">+ Add another absent / swap / replacement</button>
+ </div>
+ <p class="muted" style="margin:6px 0 10px">Add a separate entry for every affected duty. For example, if two invigilators are absent and one duty is swapped, create three entries. Each entry records its own names, department and room.</p>
+ <div id="dutyIncidentRows"></div>
+</div>
+<div class="field full"><label>Additional Remarks / Action Taken</label><textarea id="remarks" placeholder="Record who was informed, action taken and any follow-up required"></textarea></div>
+<div class="field full"><div class="notice" style="margin:0"><b>Reporting rule:</b> Select only issues that you personally verified. Use “Needs follow-up” if the status is not confirmed. A replacement does not erase the original absence: record both the absent person and replacement person.</div></div>
+</div><div class="formactions"><button type="reset" class="btn secondary">Clear form</button><button type="submit" class="btn green">Submit Examination Report</button></div></form></div></section>
+
+<section class="page" id="members"><div class="panel"><div class="panelhead"><h3>Committee Member Reporting Monitor</h3><span class="muted">Members derived from submitted records</span></div><div id="memberList"></div><p class="muted" style="margin-top:14px">In the connected system, the Chairperson will create accounts, set reporting deadlines and monitor submission compliance for each day and slot.</p></div></section>
+<section class="page" id="analytics"><div class="grid2"><div class="panel"><div class="panelhead"><h3>Paper Starting Status</h3></div><div id="paperChart"></div></div><div class="panel"><div class="panelhead"><h3>Issue Categories</h3></div><div id="categoryChart"></div></div></div><div class="panel"><h3>Examination Exception Register</h3><div class="muted" style="margin:7px 0 14px">Records requiring chairperson review based on the source fields.</div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Member</th><th>Block</th><th>Room</th><th>Paper status</th><th>Reason / UMC / remarks</th></tr></thead><tbody id="exceptionRows"></tbody></table></div></div></section>
+<section class="page" id="settings"><div class="panel"><h3>System & Historical Data</h3><p class="muted">FA26 starts with a clean record set. Import a historical CSV only when you intentionally need to review previous-semester records.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin:15px 0"><button class="btn" onclick="exportCSV()">Export all records as CSV</button><button class="btn secondary" onclick="downloadJSON()">Download JSON backup</button><button class="btn green" onclick="copyMemberLink()">Copy Member Submit Link</button><label class="btn secondary" for="csvImport">Import additional CSV</label><input id="csvImport" type="file" accept=".csv,text/csv" class="hidden" onchange="importCSV(event)"></div><div class="notice">Production deployment requirements: Supabase Auth, PostgreSQL tables, Row Level Security policies, private attachment storage, server-side role management and Realtime subscriptions. Do not use browser-only storage for confidential examination records.</div><h3 style="margin-top:22px">Original source fields preserved</h3><div id="sourceFields" class="muted" style="line-height:2"></div></div></section>
+</main></div><div class="toast" id="toast"></div>
+<script>
+const isMemberOnly = new URLSearchParams(window.location.search).get('mode') === 'submit' || window.location.hash === '#submit-only';
+const sourceData = [];
+// Replace these with your Supabase Project URL and anon public key (Project Settings -> API)
+const SUPABASE_URL = 'https://scwbksttrlxwobavgrlb.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_GYV7NrdB_hBM7n2qxChYmg_9kzaDZCj';
+const hasSupabaseConfig = SUPABASE_URL.startsWith('https://') && SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes('YOUR_');
+let sbClient = null; try { if (hasSupabaseConfig && window.supabase && window.supabase.createClient) { sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); } } catch (e) { console.warn('Supabase init skipped:', e); }
+
+async function loadFromSupabase() {
+  if (!sbClient) return;
+  try {
+    const { data, error } = await sbClient
+      .from('exam_reports')
+      .select('payload, created_at')
+      .order('created_at', { ascending: true });
+    if (error) { console.error('Supabase load error:', error); notify('Could not load from Supabase.'); return; }
+    if (data && data.length >= 0) {
+      records = data.map(row => row.payload);
+      localStorage.setItem('examcc_added', JSON.stringify(records));
+      render();
+    }
+  } catch (err) {
+    console.error('Supabase fetch error:', err);
+  }
+}
+
+async function saveToSupabase(reportObj) {
+  if (!sbClient) return true;
+  const { error } = await sbClient.from('exam_reports').insert([{ payload: reportObj }]);
+  if (error) {
+    console.error('Supabase insert error:', error);
+    notify('Saved locally, but Supabase sync failed: ' + error.message);
+    return false;
+  }
+  return true;
+}
+const originalColumns = ["Timestamp", "Exam Committee Member Name", "Current Semester", "Block", "Enter Room (Only if swap/Replace/Absent/UMC etc.)", "Select Faculty Member's Department (Swap/Replace/Absent/UMC)", "Enter Both Faculty Members Names (If Swap or Replace)", "Date", "Slot", "Paper Starts", "Enter Reason (If Paper was Late )", "Invigilator", "Enter Name ( Only if Invigilator is Absent )", "If Invigilator was late, How many minutes Late?", "UMC Case", "Select (Only If No UMC/Swap/Replace or any other issue)"];
+let records = [...sourceData];
+try{const saved=JSON.parse(localStorage.getItem('examcc_added')||'[]');records=records.concat(saved)}catch(e){}
+const today=new Date().toISOString().slice(0,10);
+document.getElementById('todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',year:'numeric',month:'short',day:'numeric'});
+document.getElementById('examDate').value=today;
+const $=id=>document.getElementById(id);
+function val(r,k){return String(r[k]??'').trim()}
+function isOkay(r){return /ALL OKAY/i.test(val(r,'Select (Only If No UMC/Swap/Replace or any other issue)'))}
+function issueText(r){return [val(r,'Enter Room (Only if swap/Replace/Absent/UMC etc.)'),val(r,'Enter Both Faculty Members Names (If Swap or Replace)'),val(r,'Enter Name ( Only if Invigilator is Absent )'),val(r,'UMC Case'),val(r,'Enter Reason (If Paper was Late )')].filter(Boolean).join(' · ')}
+function isIssue(r){return !isOkay(r) && (!!issueText(r)||/late|absent/i.test(val(r,'Paper Starts')+' '+val(r,'Invigilator')))}
+function notify(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}
+function showPage(id){if(isMemberOnly){id='submit';}document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));const titles={overview:['Examination Committee Dashboard','Daily examination monitoring, reporting and committee oversight.'],reports:['All Examination Reports','Search, filter and export historical and new reports.'],submit:['Submit Daily Examination Report','Record room-wise and slot-wise examination observations.'],members:['Committee Members','Monitor reporting participation and submission activity.'],analytics:['Analytics & Examination Issues','Review paper timing, irregularities and exception records.'],settings:['System & Historical Data','Manage imported data and export your records.']};$('pageTitle').textContent=titles[id][0];$('pageDesc').textContent=titles[id][1];if(id==='members')renderMembers()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function countBy(fn){return records.filter(fn).length}
+function bar(label,n,max){return `<div class="barrow"><span>${esc(label)}</span><div class="track"><div class="fill" style="width:${max?Math.max(2,n/max*100):0}%"></div></div><b>${n}</b></div>`}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+$('kTotal').textContent=records.length;$('kOkay').textContent=countBy(isOkay);$('kIssues').textContent=countBy(isIssue);$('kLate').textContent=countBy(r=>/late/i.test(val(r,'Paper Starts')));
+let blocks={};records.forEach(r=>{let b=val(r,'Block')||'Not specified';blocks[b]=(blocks[b]||0)+1});$('blockChart').innerHTML=Object.entries(blocks).sort((a,b)=>b[1]-a[1]).map(([k,n])=>bar('Block '+k,n,Math.max(...Object.values(blocks)))).join('')||'<div class="empty">No records</div>';
+const issues=[['Late paper starts',countBy(r=>/late/i.test(val(r,'Paper Starts')))],['Invigilator absent',countBy(r=>/absent/i.test(val(r,'Invigilator')+' '+val(r,'Enter Name ( Only if Invigilator is Absent )')))],['UMC entries',countBy(r=>!!val(r,'UMC Case'))],['Room / swap details',countBy(r=>!!val(r,'Enter Room (Only if swap/Replace/Absent/UMC etc.)'))]];
+$('issueSummary').innerHTML=issues.map(([n,v])=>`<div class="issue"><span><i class="dot"></i>${n}</span><b>${v}</b></div>`).join('');
+$('latestRows').innerHTML=[...records].slice(-8).reverse().map(r=>`<tr><td>${esc(val(r,'Date'))}</td><td>${esc(val(r,'Exam Committee Member Name'))}</td><td>${esc(val(r,'Block'))}</td><td>${esc(issueText(r)||'—')}</td><td>${esc(val(r,'Slot'))}</td><td>${esc(val(r,'Paper Starts'))}</td><td><span class="status ${isOkay(r)?'':(/Needs follow-up/i.test(val(r,'Select (Only If No UMC/Swap/Replace or any other issue)'))?'pending':'issue')}">${isOkay(r)?'ALL OKAY':(val(r,'Select (Only If No UMC/Swap/Replace or any other issue)')||'Review')}</span></td></tr>`).join('');
+let names=[...new Set(records.map(r=>val(r,'Exam Committee Member Name')).filter(Boolean))].sort();$('memberName').setAttribute('list','memberOptions');let dl=document.getElementById('memberOptions');if(!dl){dl=document.createElement('datalist');dl.id='memberOptions';$('memberName').after(dl)}dl.innerHTML=names.map(n=>`<option value="${esc(n)}">`).join('');
+let blockOpts=[...new Set(records.map(r=>val(r,'Block')).filter(Boolean))].sort();$('fBlock').innerHTML='<option value="">All Blocks</option>'+blockOpts.map(x=>`<option>${esc(x)}</option>`).join('');
+let slots=[...new Set(records.map(r=>val(r,'Slot')).filter(Boolean))].sort();$('fSlot').innerHTML='<option value="">All Slots</option>'+slots.map(x=>`<option>${esc(x)}</option>`).join('');
+$('paperChart').innerHTML=bar('On Time',countBy(r=>/on time/i.test(val(r,'Paper Starts'))),records.length)+bar('Late',countBy(r=>/late/i.test(val(r,'Paper Starts'))),records.length)+bar('Not stated',countBy(r=>!val(r,'Paper Starts')),records.length);
+$('categoryChart').innerHTML=issues.map(([n,v])=>bar(n,v,Math.max(...issues.map(x=>x[1]),1))).join('');
+$('exceptionRows').innerHTML=records.filter(r=>isIssue(r)||!!val(r,'UMC Case')).slice(-80).reverse().map(r=>`<tr><td>${esc(val(r,'Date'))}</td><td>${esc(val(r,'Exam Committee Member Name'))}</td><td>${esc(val(r,'Block'))}</td><td>${esc(val(r,'Enter Room (Only if swap/Replace/Absent/UMC etc.)'))}</td><td>${esc(val(r,'Paper Starts'))}</td><td>${esc(issueText(r)||'Review required')}</td></tr>`).join('');
+$('sourceFields').innerHTML=originalColumns.map(c=>'• '+esc(c)).join('<br>');
+renderReports();
+}
+function renderReports(){
+let q=$('q').value.toLowerCase(),d=$('fDate').value,b=$('fBlock').value,s=$('fSlot').value,st=$('fStatus').value;
+let rows=records.filter(r=>(!q||JSON.stringify(r).toLowerCase().includes(q))&&(!d||val(r,'Date')===d)&&(!b||val(r,'Block')===b)&&(!s||val(r,'Slot')===s)&&(!st||(st==='ALL OKAY'?isOkay(r):!isOkay(r))));
+$('reportRows').innerHTML=rows.slice().reverse().map(r=>`<tr><td>${esc(val(r,'Timestamp'))}</td><td>${esc(val(r,'Exam Committee Member Name'))}</td><td>${esc(val(r,'Date'))}</td><td>${esc(val(r,'Current Semester'))}</td><td>${esc(val(r,'Block'))}</td><td>${esc(issueText(r)||'—')}</td><td>${esc(val(r,'Slot'))}</td><td>${esc(val(r,'Paper Starts'))}</td><td>${esc(val(r,'Invigilator'))}</td><td><span class="status ${isOkay(r)?'':(/Needs follow-up/i.test(val(r,'Select (Only If No UMC/Swap/Replace or any other issue)'))?'pending':'issue')}">${isOkay(r)?'ALL OKAY':(val(r,'Select (Only If No UMC/Swap/Replace or any other issue)')||'Review')}</span></td></tr>`).join('')||'<tr><td colspan="10" class="empty">No matching reports found.</td></tr>';
+$('reportCount').textContent=`Showing ${rows.length} of ${records.length} records.`;
+}
+function clearFilters(){['q','fDate','fBlock','fSlot','fStatus'].forEach(x=>$(x).value='');renderReports()}
+function renderMembers(){let names=[...new Set(records.map(r=>val(r,'Exam Committee Member Name')).filter(Boolean))].sort();$('memberList').innerHTML=names.map(n=>{let count=records.filter(r=>val(r,'Exam Committee Member Name')===n).length;return `<div class="memberrow"><div><span class="avatar">${esc(n.split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase())}</span><b>${esc(n)}</b></div><div>${count} historical report(s)</div><span class="status">In records</span></div>`}).join('')||'<div class="empty">No members found</div>'}
+function toggleWrap(id,show){$(id).classList.toggle('hidden',!show)}
+function selectedIssues(){return [...document.querySelectorAll('input[name="issueTypes"]:checked')].map(x=>x.value)}
+
+let dutyIncidentCounter=0;
+function addDutyIncidentRow(type='Faculty absent'){
+ const id=++dutyIncidentCounter, host=$('dutyIncidentRows');
+ const card=document.createElement('div');card.className='duty-incident-card';
+ card.innerHTML=`<div class="duty-incident-head"><strong>Duty incident #${id}</strong><button type="button" class="btn secondary remove-duty">Remove</button></div>
+ <div class="duty-incident-grid">
+  <div class="field"><label>Incident Type *</label><select class="di-type"><option ${type==='Faculty absent'?'selected':''}>Faculty absent</option><option ${type==='Swap'?'selected':''}>Swap</option><option ${type==='Replacement'?'selected':''}>Replacement</option></select></div>
+  <div class="field"><label>Invigilator Name (Originally Assigned Duty) *</label><input class="di-assigned" placeholder="Name of originally assigned invigilator"></div>
+  <div class="field di-counterpart-wrap"><label class="di-counterpart-label">Swapped With / Replacement Name *</label><input class="di-counterpart" placeholder="Name of other invigilator / faculty member"></div>
+  <div class="field"><label>Department of Originally Assigned Invigilator *</label><input class="di-department" placeholder="e.g. CS, ME, CVE"></div>
+  <div class="field"><label>Room Number *</label><input class="di-room" placeholder="Room where this duty incident occurred"></div>
+ </div>`;
+ host.appendChild(card);
+ const typeEl=card.querySelector('.di-type');
+ const update=()=>{const paired=['Swap','Replacement'].includes(typeEl.value);card.querySelector('.di-counterpart-wrap').classList.toggle('hidden',!paired);card.querySelector('.di-counterpart').required=paired};
+ typeEl.addEventListener('change',update);
+ card.querySelector('.remove-duty').addEventListener('click',()=>card.remove());
+ update();
+}
+function syncDutyIncidentRows(types){
+ const host=$('dutyIncidentRows'); if(!host)return;
+ [...host.querySelectorAll('.duty-incident-card')].forEach(card=>{
+  if(!types.includes(card.querySelector('.di-type').value))card.remove();
+ });
+ const existing=[...host.querySelectorAll('.duty-incident-card')];
+ types.forEach(t=>{if(!existing.some(c=>c.querySelector('.di-type').value===t))addDutyIncidentRow(t)});
+}
+function collectDutyIncidents(){
+ return [...$('dutyIncidentRows').querySelectorAll('.duty-incident-card')].map((card,i)=>{
+  const val=sel=>card.querySelector(sel).value.trim(), type=val('.di-type');
+  return {number:i+1,type,assignedInvigilator:val('.di-assigned'),
+   swappedWithOrReplacement:['Swap','Replacement'].includes(type)?val('.di-counterpart'):'',
+   department:val('.di-department'),room:val('.di-room')};
+ });
+}
+let umcCaseCounter=0;
+function addUmcCaseRow(){
+ const id=++umcCaseCounter, host=$('umcCaseRows');
+ const card=document.createElement('div');card.className='duty-incident-card umc-case-card';
+ card.style.borderLeftColor='var(--red)';
+ card.innerHTML=`<div class="duty-incident-head"><strong>UMC Case #${id}</strong><button type="button" class="btn secondary remove-duty">Remove</button></div>
+ <div class="duty-incident-grid">
+  <div class="field"><label>Student Name *</label><input class="umc-student" placeholder="Enter student full name" required></div>
+  <div class="field"><label>Registration Number *</label><input class="umc-regno" placeholder="e.g. FA26-BCS-001" required></div>
+  <div class="field"><label>Invigilator Name *</label><input class="umc-invigilator" placeholder="Name of invigilator" required></div>
+  <div class="field"><label>Room Number *</label><input class="umc-room" placeholder="Room number" required></div>
+  <div class="field full"><label>UMC Case Details *</label><textarea class="umc-details" placeholder="Brief facts, student / paper details and action taken" required></textarea></div>
+ </div>`;
+ host.appendChild(card);
+ card.querySelector('.remove-duty').addEventListener('click',()=>card.remove());
+}
+function syncUmcCaseRows(active){
+ const host=$('umcCaseRows'); if(!host)return;
+ if(!active){host.innerHTML='';return;}
+ if(host.querySelectorAll('.umc-case-card').length===0)addUmcCaseRow();
+}
+function collectUmcCases(){
+ return [...$('umcCaseRows').querySelectorAll('.umc-case-card')].map((card,i)=>{
+  const v=sel=>card.querySelector(sel).value.trim();
+  return {number:i+1,studentName:v('.umc-student'),regNo:v('.umc-regno'),invigilator:v('.umc-invigilator'),room:v('.umc-room'),details:v('.umc-details')};
+ });
+}
+function refreshConditional(){
+ const paper=$('paper').value, issues=selectedIssues();
+ const paperLate=paper==='Late';
+ const showRoom=paperLate;
+ const showDepartment=paperLate;
+ const showAssignedInvigilator=paperLate;
+ toggleWrap('lateReasonWrap',paperLate);toggleWrap('paperMinutesWrap',paperLate);
+ $('lateReason').required=paperLate;$('paperMinutes').required=paperLate;
+ toggleWrap('roomWrap',showRoom);$('room').required=showRoom;
+ toggleWrap('departmentWrap',showDepartment);toggleWrap('invigilatorWrap',showAssignedInvigilator);
+ $('department').required=showDepartment;$('invigilator').required=showAssignedInvigilator;
+ $('departmentLabel').textContent='Department of Assigned Invigilator *';
+ $('invigilatorLabel').textContent=paperLate?'Invigilator Name (Assigned Duty) *':'Invigilator Name (Assigned Duty) *';
+ const dutyTypes=issues.filter(x=>['Faculty absent','Swap','Replacement'].includes(x));
+ toggleWrap('dutyIncidentsWrap',dutyTypes.length>0);
+ syncDutyIncidentRows(dutyTypes);
+ const hasUmc=issues.includes('UMC');
+ toggleWrap('umcWrap',hasUmc);
+ syncUmcCaseRows(hasUmc);toggleWrap('otherIssueWrap',issues.includes('Other')||issues.includes('Room issue'));
+}
+$('addDutyIncident').addEventListener('click',()=>{
+ const types=selectedIssues().filter(x=>['Faculty absent','Swap','Replacement'].includes(x));
+ addDutyIncidentRow(types[0]||'Faculty absent');
+});
+$('addUmcCase').addEventListener('click',addUmcCaseRow);
+$('paper').addEventListener('change',refreshConditional);
+document.querySelectorAll('input[name="issueTypes"]').forEach(x=>x.addEventListener('change',refreshConditional));
+$('reportForm').addEventListener('reset',()=>setTimeout(refreshConditional,0));
+refreshConditional();
+$('reportForm').addEventListener('submit',e=>{
+ e.preventDefault();const get=id=>$(id).value.trim(), issues=selectedIssues();
+ const requiredWhen=(condition,id,label)=>{if(condition&&!get(id)){throw new Error('Please enter '+label+'.')}};
+ try{
+  requiredWhen(get('paper')==='Late','lateReason','the paper delay reason');
+ requiredWhen(get('paper')==='Late','paperMinutes','how many minutes the paper was late');
+ requiredWhen(get('paper')==='Late','room','the room number for the late paper');
+ requiredWhen(get('paper')==='Late','department','the department of the assigned invigilator');
+ requiredWhen(get('paper')==='Late','invigilator','the name of the invigilator assigned to duty');
+ const dutyTypes=issues.filter(x=>['Faculty absent','Swap','Replacement'].includes(x));
+ const dutyIncidents=collectDutyIncidents();
+ dutyTypes.forEach(t=>{if(!dutyIncidents.some(x=>x.type===t))throw new Error('Please add at least one individual detail entry for '+t+'.')});
+ dutyIncidents.forEach((x,i)=>{
+  requiredWhen(!x.assignedInvigilator,'memberName',`the originally assigned invigilator for duty incident #${i+1}`);
+  requiredWhen(!x.department,'memberName',`the assigned invigilator department for duty incident #${i+1}`);
+  requiredWhen(!x.room,'memberName',`the room for duty incident #${i+1}`);
+  requiredWhen(['Swap','Replacement'].includes(x.type)&&!x.swappedWithOrReplacement,'memberName',`the swapped-with / replacement name for duty incident #${i+1}`);
+ });
+ const umcCases=issues.includes('UMC')?collectUmcCases():[];
+ if(issues.includes('UMC')&&umcCases.length===0)throw new Error('Please add at least one UMC case.');
+ umcCases.forEach((u,i)=>{
+  if(!u.studentName)throw new Error(`Please enter the student name for UMC Case #${i+1}.`);
+  if(!u.regNo)throw new Error(`Please enter the registration number for UMC Case #${i+1}.`);
+  if(!u.invigilator)throw new Error(`Please enter the invigilator name for UMC Case #${i+1}.`);
+  if(!u.room)throw new Error(`Please enter the room number for UMC Case #${i+1}.`);
+  if(!u.details)throw new Error(`Please enter the case details for UMC Case #${i+1}.`);
+ });
+ requiredWhen(issues.includes('Other')||issues.includes('Room issue'),'otherIssue','the other issue details');
+ }catch(err){notify(err.message);return}
+ const confirmed=get('confirmation')==='Confirmed';
+ const hasIssue=issues.length>0||get('paper')==='Late'||get('paper')==='Not Started';
+ const status=!confirmed?'Needs follow-up':(hasIssue?'Issue Reported':'ALL OKAY');
+ const incidentText=issues.length?issues.join('; '):'None';
+ let r={
+ 'Timestamp':new Date().toLocaleString(),'Exam Committee Member Name':get('memberName'),'Current Semester':get('semester'),'Block':get('block'),
+ 'Enter Room (Only if swap/Replace/Absent/UMC etc.)':(issues.length||get('paper')==='Late')?(dutyIncidents[0]?.room||get('room')):'',
+ 'Invigilator Duty Incidents':JSON.stringify(dutyIncidents),
+ 'Late Paper Assigned Invigilator':get('invigilator'),
+ "Select Faculty Member's Department (Swap/Replace/Absent/UMC)":(issues.length||get('paper')==='Late')?get('department'):'',
+ 'Enter Both Faculty Members Names (If Swap or Replace)':dutyIncidents.filter(x=>x.swappedWithOrReplacement).map(x=>x.assignedInvigilator+' ↔ '+x.swappedWithOrReplacement).join(' | '),'Invigilator Assigned Duty':dutyIncidents.map(x=>x.assignedInvigilator).join(' | ')||get('invigilator'),'Invigilator Swapped With / Replacement':dutyIncidents.map(x=>x.swappedWithOrReplacement).filter(Boolean).join(' | '),'Date':get('examDate'),'Slot':get('slot'),'Paper Starts':get('paper'),
+ 'Enter Reason (If Paper was Late )':get('lateReason'),'Invigilator':'','Enter Name ( Only if Invigilator is Absent )':'',
+ 'If Invigilator was late, How many minutes Late?':'','UMC Case':umcCases.map(u=>`#${u.number}: ${u.studentName} (${u.regNo}) | Inv: ${u.invigilator} | Room: ${u.room} | ${u.details}`).join(' ;; '),'UMC Cases':JSON.stringify(umcCases),'UMC Student Name':umcCases.map(u=>u.studentName).join(' | '),'UMC Registration Number':umcCases.map(u=>u.regNo).join(' | '),'UMC Invigilator Name':umcCases.map(u=>u.invigilator).join(' | '),'UMC Room Number':umcCases.map(u=>u.room).join(' | '),
+ 'Select (Only If No UMC/Swap/Replace or any other issue)':status,'Additional Remarks':get('remarks'),
+ 'Monitoring Confirmation':get('confirmation'),'Paper Delay Minutes':get('paperMinutes'),'Assigned Invigilator':(issues.length||get('paper')==='Late')?get('invigilator'):'',
+ 'Invigilator Replacement Name':'','Confirmed Incident Types':incidentText,'Absent / Affected Faculty':dutyIncidents.filter(x=>x.type==='Faculty absent').map(x=>x.assignedInvigilator).join(' | '),'Other Issue Details':get('otherIssue')};
+ records.push(r);localStorage.setItem('examcc_added',JSON.stringify(records.slice(sourceData.length)));
+ saveToSupabase(r);
+ e.target.reset();$('semester').value='FA26';$('examDate').value=today;refreshConditional();render();notify('Report saved. Status: '+status);if(!isMemberOnly){showPage('reports');}
+ });
+function exportCSV(){let cols=[...new Set(records.flatMap(r=>Object.keys(r)))];let csv=[cols,...records.map(r=>cols.map(c=>r[c]??''))].map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='Examination_Committee_Reports.csv';a.click();URL.revokeObjectURL(a.href)}
+function downloadJSON(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(records,null,2)],{type:'application/json'}));a.download='Exam_Committee_Backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importCSV(ev){let f=ev.target.files[0];if(!f)return;let reader=new FileReader();reader.onload=()=>{let lines=reader.result.split(/\r?\n/).filter(Boolean);let parse=line=>{let out=[],cur='',inside=false;for(let i=0;i<line.length;i++){let c=line[i];if(c==='"'&&line[i+1]==='"'){cur+='"';i++}else if(c==='"')inside=!inside;else if(c===','&&!inside){out.push(cur);cur=''}else cur+=c}out.push(cur);return out};let heads=parse(lines.shift());let imported=lines.map(l=>{let vals=parse(l),o={};heads.forEach((h,i)=>o[h]=vals[i]||'');return o});records=records.concat(imported);localStorage.setItem('examcc_added',JSON.stringify(records.slice(sourceData.length)));render();notify(`${imported.length} CSV records imported.`)};reader.readAsText(f);ev.target.value=''}
+$('roleMode').addEventListener('change',()=>{if($('roleMode').value==='member'){notify('Preview mode only: production permissions require Supabase login.')}});
+
+// isMemberOnly moved to top
+if (isMemberOnly) {
+  document.body.classList.add('member-only');
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'submit'));
+  $('pageTitle').textContent = 'Submit Daily Examination Report';
+  $('pageDesc').textContent = 'COMSATS University Islamabad · Sahiwal — Committee Member Reporting Form';
+}
+function copyMemberLink() {
+  const url = new URL(window.location.href);
+  url.searchParams.set('mode', 'submit');
+  url.hash = '';
+  const link = url.toString();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(link).then(() => notify('Member-only submit link copied!')).catch(() => prompt('Copy this member-only link:', link));
+  } else {
+    prompt('Copy this member-only link:', link);
+  }
+}
+
+render();
+if (!isMemberOnly && sbClient) { loadFromSupabase(); }
+</script></body></html>
